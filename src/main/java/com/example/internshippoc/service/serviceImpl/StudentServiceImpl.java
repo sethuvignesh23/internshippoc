@@ -9,7 +9,7 @@ import com.example.internshippoc.exception.UnauthorizedAccessException;
 import com.example.internshippoc.model.Student;
 import com.example.internshippoc.model.User;
 import com.example.internshippoc.repository.StudentRepository;
-import com.example.internshippoc.repository.UserRepository;
+import com.example.internshippoc.repository.AuthRepository;
 import com.example.internshippoc.service.service.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ import java.util.List;
 public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
-    private final UserRepository userRepository;
+    private final AuthRepository userRepository;
 
     private String generateStudentId() {
         // Fix: Querying against the updated Student repository tracking field 'stuId'
