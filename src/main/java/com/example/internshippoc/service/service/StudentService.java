@@ -17,7 +17,6 @@ public interface StudentService {
 
     Student updateStudent(String id, StudentUpdateRequest dto, String email);
 
-    void deleteStudent(String id, String email);
 
     void deleteStudents(List<String> ids);
 

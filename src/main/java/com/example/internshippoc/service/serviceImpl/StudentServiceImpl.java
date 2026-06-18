@@ -128,23 +128,6 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     @Transactional
-    public void deleteStudent(String id, String email) {
-        // Negative Scenario: Record not found (404 Not Found)
-        Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Student profile not found."));
-
-        if (!student.getEmail().equalsIgnoreCase(email)) {
-            throw new UnauthorizedAccessException(
-                    "Unauthorized: You do not own this profile.");
-        }
-
-        // Safe cascade delete
-        userRepository.findByEmail(student.getEmail()).ifPresent(userRepository::delete);
-        studentRepository.delete(student);
-    }
-
-    @Override
-    @Transactional
     public void deleteStudents(List<String> ids) {
 
         List<Student> students = studentRepository.findAllById(ids);

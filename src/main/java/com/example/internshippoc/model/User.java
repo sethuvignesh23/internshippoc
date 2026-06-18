@@ -19,7 +19,6 @@ public class User {
     private String userId; // Format: USR001, USR002, etc.
 
     private String name;
-    private String role; // "ADMIN" or "STUDENT"
 
     @Indexed(unique = true)
     private String email;

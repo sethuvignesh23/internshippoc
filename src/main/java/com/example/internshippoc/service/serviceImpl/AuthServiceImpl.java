@@ -44,7 +44,6 @@ public class AuthServiceImpl implements AuthService {
                 .userId(generateUserId())
                 .email(email)
                 .password(passwordEncoder.encode(dto.getPassword()))
-                .role("STUDENT") // Anyone registering dynamically is default labeled as STUDENT
                 .build();
 
         authRepository.save(user);

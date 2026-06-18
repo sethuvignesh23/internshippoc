@@ -40,11 +40,6 @@ public class StudentController {
         return ResponseEntity.ok(studentService.updateStudent(id, dto, principal.getName()));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, String>> delete(@PathVariable String id, Principal principal) {
-        studentService.deleteStudent(id, principal.getName());
-        return ResponseEntity.ok(Map.of("message", "User deleted successfully"));
-    }
 
     @DeleteMapping("/bulk-delete")
     public ResponseEntity<Map<String, String>> deleteStudents(
@@ -53,6 +48,6 @@ public class StudentController {
         studentService.deleteStudents(ids);
 
         return ResponseEntity.ok(
-                Map.of("message", "Students deleted successfully"));
+                Map.of("message", ids.size() +" Students deleted successfully"));
     }
 }
